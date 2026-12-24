@@ -37,7 +37,7 @@ export default function ProductTwistra() {
           </Link>
 
           <div className="mt-6 grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr]">
-            <Reveal>
+            <Reveal className="min-w-0">
               <span className="inline-flex items-center rounded-full border border-sky-400/25 bg-sky-400/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-sky-300">
                 {product.category}
               </span>
@@ -63,7 +63,7 @@ export default function ProductTwistra() {
               </div>
             </Reveal>
 
-            <Reveal delay={0.1}>
+            <Reveal delay={0.1} className="min-w-0">
               <TwistraDashboard />
             </Reveal>
           </div>

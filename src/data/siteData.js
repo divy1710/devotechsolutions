@@ -292,3 +292,102 @@ export const inquiryOptions = [
   "Process Digitisation / Automation",
   "General Inquiry",
 ];
+
+export const industriesWeServe = [
+  {
+    number: "01",
+    title: "Textile & Weaving",
+    description:
+      "Digital solutions for textile manufacturing, loom production, fabric management, machine monitoring, and factory operations.",
+    featured: true,
+    productTag: "VASTRON",
+  },
+  {
+    number: "02",
+    title: "Yarn Twisting & TFO",
+    description:
+      "Smart management solutions for yarn inward, twisting production, roll tracking, weight management, and job work operations.",
+    featured: true,
+    productTag: "TWISTRA",
+  },
+  {
+    number: "03",
+    title: "Manufacturing Industries",
+    description:
+      "Custom software solutions to digitise production processes, manage operations, and improve business visibility.",
+    featured: false,
+  },
+  {
+    number: "04",
+    title: "Industrial Operations",
+    description:
+      "Technology-driven solutions for operational management, workflow digitisation, and business process automation.",
+    featured: false,
+  },
+  {
+    number: "05",
+    title: "Business Management",
+    description:
+      "Custom applications designed to streamline business data, reporting, administration, and daily operations.",
+    featured: false,
+  },
+  {
+    number: "06",
+    title: "Custom Industry Solutions",
+    description:
+      "Tailor-made software developed around specific business requirements, workflows, and operational challenges.",
+    featured: false,
+  },
+];
+
+export const faqItems = [
+  {
+    id: "q1",
+    question: "What does DevoTech Solutions do?",
+    answer:
+      "DevoTech Solutions develops customised software solutions focused on manufacturing industries. We build technology that simplifies industrial operations, digitises workflows, and helps businesses operate more efficiently.",
+  },
+  {
+    id: "q2",
+    question: "What are the main products of DevoTech Solutions?",
+    answer:
+      "We currently offer two major products: VASTRON – Textile Manufacturing Management Software, and TWISTRA – TFO Job Work Management Software. Both products are designed to address specific operational challenges within their respective industries.",
+  },
+  {
+    id: "q3",
+    question: "What is VASTRON?",
+    answer:
+      "VASTRON is a textile manufacturing management platform designed for weaving businesses. It helps manage loom production, machine efficiency, yarn, beams, quality, employees, payroll, and production reporting.",
+  },
+  {
+    id: "q4",
+    question: "What is TWISTRA?",
+    answer:
+      "TWISTRA is a TFO job work management platform designed to simplify yarn inward management, twisting production, roll-wise records, weight tracking, TPM, and S/Z management.",
+  },
+  {
+    id: "q5",
+    question: "Does DevoTech Solutions develop customised software?",
+    answer:
+      "Yes. We develop customised software applications based on individual business requirements, operational workflows, and industry-specific challenges.",
+  },
+  {
+    id: "q6",
+    question: "Can I request a demonstration of VASTRON or TWISTRA?",
+    answer:
+      "Absolutely. You can contact our team to discuss your requirements and request a product demonstration.",
+  },
+  {
+    id: "q7",
+    question:
+      "Does DevoTech provide software for industries other than textiles?",
+    answer:
+      "Yes. Although our flagship products focus on textile manufacturing and TFO operations, we also develop customised software solutions for other industries.",
+  },
+  {
+    id: "q8",
+    question: "How can I get started with DevoTech Solutions?",
+    answer:
+      "Simply contact us through our website. Share your business requirements, and our team will connect with you to discuss the right software solution.",
+  },
+];

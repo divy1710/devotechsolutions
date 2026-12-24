@@ -37,7 +37,7 @@ export default function ProductVastron() {
           </Link>
 
           <div className="mt-6 grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr]">
-            <Reveal>
+            <Reveal className="min-w-0">
               <span className="section-eyebrow">{product.category}</span>
               <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-brand-navy sm:text-5xl lg:leading-[1.1]">
                 {product.name}: {product.headline}
@@ -57,7 +57,7 @@ export default function ProductVastron() {
               </div>
             </Reveal>
 
-            <Reveal delay={0.1}>
+            <Reveal delay={0.1} className="min-w-0">
               <VastronDashboard />
             </Reveal>
           </div>

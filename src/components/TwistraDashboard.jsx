@@ -29,31 +29,31 @@ export default function TwistraDashboard() {
   ];
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-700/80 bg-[#081424] text-slate-100 shadow-elevated ring-1 ring-white/10">
+    <div className="w-full max-w-full overflow-hidden rounded-2xl border border-slate-700/80 bg-[#081424] text-slate-100 shadow-elevated ring-1 ring-white/10">
       {/* Top Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 bg-[#060F1C] px-4 py-3 sm:px-5">
-        <div className="flex items-center gap-2.5">
-          <div className="flex items-center gap-1.5 pr-1">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-slate-800 bg-[#060F1C] px-4 py-3 sm:px-5">
+        <div className="flex items-center gap-2 min-w-0">
+          <div className="hidden items-center gap-1.5 pr-1 sm:flex">
             <span className="h-2.5 w-2.5 rounded-full bg-slate-700" />
             <span className="h-2.5 w-2.5 rounded-full bg-slate-700" />
             <span className="h-2.5 w-2.5 rounded-full bg-slate-700" />
           </div>
-          <div className="flex h-6 w-6 items-center justify-center rounded-md bg-brand-accent text-[11px] font-bold text-brand-navy">
+          <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-brand-accent text-[11px] font-bold text-brand-navy">
             T
           </div>
-          <p className="text-xs font-bold tracking-tight text-white">
+          <p className="truncate text-xs font-bold tracking-tight text-white">
             TWISTRA <span className="font-normal text-slate-600">|</span>{" "}
-            <span className="font-medium text-slate-300">TFO Job Work Ledger</span>
+            <span className="font-medium text-slate-300">TFO Ledger</span>
           </p>
         </div>
 
-        <span className="rounded-full border border-sky-400/25 bg-sky-400/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-sky-300">
+        <span className="shrink-0 rounded-full border border-sky-400/25 bg-sky-400/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-sky-300">
           TPM &amp; S/Z VERIFIED
         </span>
       </div>
 
-      {/* Sub-navigation Tabs */}
-      <div className="flex items-center gap-1 overflow-x-auto border-b border-slate-800 bg-[#0A182B] px-4 py-2 sm:px-5">
+      {/* Sub-navigation Tabs (wraps cleanly on mobile) */}
+      <div className="flex flex-wrap items-center gap-1.5 border-b border-slate-800 bg-[#0A182B] px-4 py-2.5 sm:px-5">
         {views.map((tab) => {
           const Icon = tab.icon;
           const active = view === tab.id;
@@ -62,14 +62,14 @@ export default function TwistraDashboard() {
               key={tab.id}
               type="button"
               onClick={() => setView(tab.id)}
-              className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
+              className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-all ${
                 active
                   ? "bg-brand-primary text-white shadow-sm"
-                  : "text-slate-400 hover:bg-slate-800/80 hover:text-white"
+                  : "bg-slate-900/60 text-slate-400 hover:bg-slate-800/80 hover:text-white sm:bg-transparent"
               }`}
             >
-              <Icon className="h-3.5 w-3.5" />
-              {tab.label}
+              <Icon className="h-3.5 w-3.5 shrink-0" />
+              <span>{tab.label}</span>
             </button>
           );
         })}
@@ -77,37 +77,41 @@ export default function TwistraDashboard() {
 
       {/* Summary Metrics */}
       <div className="grid grid-cols-2 gap-px border-b border-slate-800 bg-slate-800 sm:grid-cols-4">
-        <div className="bg-[#0B192C] p-3.5">
+        <div className="bg-[#0B192C] p-3 sm:p-3.5">
           <div className="flex items-center justify-between text-[11px] text-slate-400">
             <span>Inward Balance</span>
             <ArrowRightLeft className="h-3.5 w-3.5 text-brand-accent" />
           </div>
-          <p className="mt-1 font-mono text-base font-bold text-white">
+          <p className="mt-1 font-mono text-sm font-bold text-white sm:text-base">
             1,509.3 <span className="text-xs font-normal text-slate-400">kg</span>
           </p>
         </div>
-        <div className="bg-[#0B192C] p-3.5">
+        <div className="bg-[#0B192C] p-3 sm:p-3.5">
           <div className="flex items-center justify-between text-[11px] text-slate-400">
             <span>Rolls Logged</span>
             <Disc className="h-3.5 w-3.5 text-brand-accent" />
           </div>
-          <p className="mt-1 font-mono text-base font-bold text-white">184 Rolls</p>
+          <p className="mt-1 font-mono text-sm font-bold text-white sm:text-base">
+            184 Rolls
+          </p>
         </div>
-        <div className="bg-[#0B192C] p-3.5">
+        <div className="bg-[#0B192C] p-3 sm:p-3.5">
           <div className="flex items-center justify-between text-[11px] text-slate-400">
             <span>Active Twist Spec</span>
             <FileText className="h-3.5 w-3.5 text-blue-400" />
           </div>
-          <p className="mt-1 font-mono text-base font-bold text-sky-300">
+          <p className="mt-1 font-mono text-sm font-bold text-sky-300 sm:text-base">
             850 TPM · S/Z
           </p>
         </div>
-        <div className="bg-[#0B192C] p-3.5">
+        <div className="bg-[#0B192C] p-3 sm:p-3.5">
           <div className="flex items-center justify-between text-[11px] text-slate-400">
             <span>Net Wt. Today</span>
             <Scale className="h-3.5 w-3.5 text-emerald-400" />
           </div>
-          <p className="mt-1 font-mono text-base font-bold text-white">842.6 kg</p>
+          <p className="mt-1 font-mono text-sm font-bold text-white sm:text-base">
+            842.6 kg
+          </p>
         </div>
       </div>
 
@@ -115,15 +119,58 @@ export default function TwistraDashboard() {
       <div className="min-h-[235px] p-4 sm:p-5">
         {view === "rolls" ? (
           <div>
-            <div className="mb-3 flex items-center justify-between">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                 Roll-Wise Production &amp; TPM Verification
               </p>
-              <span className="font-mono text-[11px] text-slate-400">
+              <span className="font-mono text-[10px] text-slate-400">
                 Doft &amp; Net Weight
               </span>
             </div>
-            <div className="overflow-x-auto">
+
+            {/* Mobile Card List */}
+            <div className="space-y-2.5 sm:hidden">
+              {rollRecords.map((row) => (
+                <div
+                  key={row.roll}
+                  className="rounded-xl border border-slate-800 bg-slate-900/70 p-3"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <div>
+                      <span className="font-mono text-xs font-bold text-brand-accent">
+                        {row.roll}
+                      </span>
+                      <span className="mx-1.5 text-slate-600">•</span>
+                      <span className="font-mono text-xs text-slate-300">
+                        {row.machine}
+                      </span>
+                    </div>
+                    <span className="rounded bg-slate-800 px-2 py-0.5 font-mono text-[10px] text-sky-300">
+                      {row.tpm}
+                    </span>
+                  </div>
+                  <div className="mt-2 grid grid-cols-3 gap-2 border-t border-slate-800 pt-2 text-[11px]">
+                    <div>
+                      <span className="block text-[10px] text-slate-500">Yarn</span>
+                      <span className="text-slate-200">{row.denier}</span>
+                    </div>
+                    <div>
+                      <span className="block text-[10px] text-slate-500">Net Wt</span>
+                      <span className="font-mono font-semibold text-white">
+                        {row.netWt}
+                      </span>
+                    </div>
+                    <div className="text-right">
+                      <span className="block text-[10px] text-slate-500">Party</span>
+                      <span className="text-slate-300">{row.party}</span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop Table */}
+            <div className="hidden overflow-x-auto sm:block">
               <table className="w-full text-left text-xs">
                 <thead>
                   <tr className="border-b border-slate-800 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
@@ -162,11 +209,11 @@ export default function TwistraDashboard() {
 
         {view === "inward" ? (
           <div>
-            <div className="mb-3 flex items-center justify-between">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                 Party-Wise Yarn Inward &amp; Weight Reconciliation
               </p>
-              <span className="font-mono text-[11px] text-slate-400">
+              <span className="font-mono text-[10px] text-slate-400">
                 Challan Tracked
               </span>
             </div>
@@ -209,11 +256,11 @@ export default function TwistraDashboard() {
 
         {view === "reports" ? (
           <div className="space-y-3">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                 Party-Wise Job Work Summary
               </p>
-              <span className="font-mono text-[11px] text-sky-300">
+              <span className="font-mono text-[10px] text-sky-300">
                 Dispatch Ledger
               </span>
             </div>
@@ -223,7 +270,7 @@ export default function TwistraDashboard() {
                   key={rep.party}
                   className="rounded-xl border border-slate-800 bg-slate-900/70 p-3.5"
                 >
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-xs font-bold text-white">{rep.party}</span>
                     <span className="rounded-full border border-sky-400/25 bg-sky-400/10 px-2 py-0.5 text-[10px] font-semibold text-sky-300">
                       {rep.status}

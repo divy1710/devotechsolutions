@@ -23,6 +23,9 @@ import Reveal from "../components/Reveal";
 import HeroTechVisual from "../components/HeroTechVisual";
 import VastronDashboard from "../components/VastronDashboard";
 import TwistraDashboard from "../components/TwistraDashboard";
+import TextileNetworkMarquee from "../components/TextileNetworkMarquee";
+import IndustriesSection from "../components/IndustriesSection";
+import FaqSection from "../components/FaqSection";
 import { useLeadModals } from "../context/LeadModalContext";
 import {
   contactDetails,
@@ -132,7 +135,7 @@ export default function Home() {
 
         <Container className="relative">
           <div className="grid items-center gap-12 lg:grid-cols-[1.03fr_0.97fr] lg:gap-14">
-            <Reveal>
+            <Reveal className="min-w-0">
               <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50/90 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-brand-primary">
                 <span className="h-1.5 w-1.5 rounded-full bg-brand-primary" />
                 Manufacturing Technology &amp; Software
@@ -217,7 +220,7 @@ export default function Home() {
               </div>
             </Reveal>
 
-            <Reveal delay={0.12}>
+            <Reveal delay={0.12} className="min-w-0">
               <HeroTechVisual />
             </Reveal>
           </div>
@@ -349,7 +352,7 @@ export default function Home() {
                 className="overflow-hidden rounded-3xl border border-blue-200/80 bg-gradient-to-br from-slate-50 via-white to-blue-50/60 p-6 shadow-card sm:p-10 lg:p-12"
               >
                 <div className="grid items-center gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-12">
-                  <div>
+                  <div className="min-w-0">
                     <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-3.5 py-1 text-xs font-semibold text-brand-primary shadow-sm">
                       <span className="h-2 w-2 rounded-full bg-brand-primary" />
                       {vastron.category}
@@ -405,7 +408,7 @@ export default function Home() {
                     </div>
                   </div>
 
-                  <div>
+                  <div className="min-w-0">
                     <VastronDashboard />
                   </div>
                 </div>
@@ -420,11 +423,11 @@ export default function Home() {
               >
                 <div className="dark-tech-grid-bg pointer-events-none absolute inset-0 opacity-45" />
                 <div className="relative grid items-center gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
-                  <div className="order-2 lg:order-1">
+                  <div className="order-2 min-w-0 lg:order-1">
                     <TwistraDashboard />
                   </div>
 
-                  <div className="order-1 lg:order-2">
+                  <div className="order-1 min-w-0 lg:order-2">
                     <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-400/10 px-3.5 py-1 text-xs font-semibold text-sky-300">
                       <span className="h-2 w-2 rounded-full bg-brand-accent" />
                       {twistra.category}
@@ -488,6 +491,9 @@ export default function Home() {
         </Container>
       </section>
 
+      {/* OUR TEXTILE INDUSTRY NETWORK */}
+      <TextileNetworkMarquee />
+
       {/* SECTION 5: WHAT WE BUILD */}
       <section className="py-20 lg:py-28">
         <Container>
@@ -530,7 +536,10 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* SECTION 6: WHY DEVOTECH */}
+      {/* SECTION 7: INDUSTRIES WE SERVE */}
+      <IndustriesSection onContactClick={() => scrollToSection("contact")} />
+
+      {/* SECTION 8: WHY DEVOTECH */}
       <section className="border-y border-slate-800 bg-brand-navy py-20 text-white lg:py-28">
         <Container>
           <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
@@ -611,7 +620,10 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* SECTION 8: CONTACT SECTION */}
+      {/* SECTION 10: FREQUENTLY ASKED QUESTIONS */}
+      <FaqSection onContactClick={() => scrollToSection("contact")} />
+
+      {/* SECTION 11: CONTACT SECTION */}
       <section id="contact" className="py-20 lg:py-28">
         <Container>
           <div className="overflow-hidden rounded-3xl border border-brand-border bg-white shadow-card">
