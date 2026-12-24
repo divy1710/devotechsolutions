@@ -1,497 +1,294 @@
-import {
-  Code2,
-  MonitorSmartphone,
-  ShieldCheck,
-  LifeBuoy,
-  Search,
-  PenTool,
-  SquareCode,
-  Plug,
-  WandSparkles,
-  Layers3,
-  Globe2,
-  LayoutGrid,
-  LineChart,
-  Rocket,
-  Lightbulb,
-  Users,
-  BadgeCheck,
-  MessageCircleMore,
-  Facebook,
-  Target,
-} from "lucide-react";
-
 export const navLinks = [
   { label: "Home", path: "/" },
-  { label: "About", path: "/about" },
+  { label: "About Us", path: "/about" },
+  {
+    label: "Products",
+    path: "/#products",
+    children: [
+      {
+        label: "VASTRON",
+        subtitle: "Textile Manufacturing Management Software",
+        path: "/products/vastron",
+      },
+      {
+        label: "TWISTRA",
+        subtitle: "TFO Job Work Management Software",
+        path: "/products/twistra",
+      },
+    ],
+  },
   { label: "Services", path: "/services" },
-  { label: "Process", path: "/process" },
-  { label: "Portfolio", path: "/portfolio" },
   { label: "Contact", path: "/contact" },
 ];
-
-export const heroStats = [
-  { value: 50, label: "Projects Delivered", suffix: "+" },
-  { value: 25, label: "Happy Clients", suffix: "+" },
-  { value: 3, label: "Years Experience", suffix: "+" },
-  { value: 99, label: "Client Satisfaction", suffix: "%", decimals: 0 },
-];
-
-export const whyChooseUs = [
-  {
-    icon: Lightbulb,
-    title: "Innovation",
-    description:
-      "Modern technologies and fresh thinking shaped into elegant digital products.",
-  },
-  {
-    icon: Rocket,
-    title: "Performance",
-    description:
-      "Fast, optimized, and scalable experiences that feel premium at every interaction.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Security",
-    description:
-      "Enterprise-grade thinking built into every delivery from the start.",
-  },
-  {
-    icon: LifeBuoy,
-    title: "Support",
-    description:
-      "Ongoing support, iteration, and thoughtful maintenance after launch.",
-  },
-];
-
-export const featuredServices = [
-  {
-    icon: MonitorSmartphone,
-    title: "Web Development",
-    description:
-      "Premium websites and product platforms built with a refined editorial sensibility.",
-    highlights: [
-      "Business Websites",
-      "Web Applications",
-      "E-Commerce Solutions",
-      "API Integration",
-    ],
-  },
-  {
-    icon: PenTool,
-    title: "UI/UX Design",
-    description:
-      "Human-centered interfaces, brand systems, and interactions shaped with restraint.",
-    highlights: [
-      "User Research",
-      "Wireframing",
-      "Prototyping",
-      "Design Systems",
-    ],
-  },
-];
-
-export const webDevelopmentServices = [
-  {
-    icon: Globe2,
-    title: "Custom Website Development",
-    description:
-      "Tailored websites with strong visual hierarchy and a clear premium feel.",
-    benefits: ["Editorial layout", "Responsive build", "SEO-ready structure"],
-  },
-  {
-    icon: LayoutGrid,
-    title: "Business Websites",
-    description:
-      "Professional online presence for brands that want to feel established from day one.",
-    benefits: ["Fast launch", "Brand clarity", "Lead generation"],
-  },
-  {
-    icon: Code2,
-    title: "Web Applications",
-    description:
-      "Custom applications and dashboards designed for growth and day-to-day operations.",
-    benefits: ["Role-based UX", "API-first design", "Secure workflows"],
-  },
-  {
-    icon: Layers3,
-    title: "E-Commerce Solutions",
-    description:
-      "Online stores and marketplaces crafted for confidence, speed, and conversion.",
-    benefits: ["Checkout optimization", "Catalog UX", "Payment readiness"],
-  },
-  {
-    icon: Plug,
-    title: "API Integration",
-    description:
-      "Integrations that reduce manual work and keep systems in sync.",
-    benefits: ["Automation", "System connectivity", "Reliability"],
-  },
-  {
-    icon: LifeBuoy,
-    title: "Maintenance & Support",
-    description:
-      "Ongoing optimization, support, and small improvements after launch.",
-    benefits: ["Monitoring", "Enhancements", "Issue resolution"],
-  },
-];
-
-export const uiUxDesignServices = [
-  {
-    icon: Search,
-    title: "User Research",
-    description:
-      "Understand user behavior and product expectations with careful research.",
-    benefits: ["Interviews", "Journey mapping", "Insights"],
-  },
-  {
-    icon: SquareCode,
-    title: "Wireframing",
-    description:
-      "Plan structure and user flow before the visual layer arrives.",
-    benefits: ["Structure first", "UX clarity", "Fast iteration"],
-  },
-  {
-    icon: WandSparkles,
-    title: "Prototyping",
-    description:
-      "Interactive prototypes that validate ideas with polish and speed.",
-    benefits: ["Clickable flows", "Stakeholder alignment", "Validation"],
-  },
-  {
-    icon: MonitorSmartphone,
-    title: "Web App Design",
-    description:
-      "Modern interfaces for dashboards and business tools that feel intuitive.",
-    benefits: ["Mobile-first", "Gesture-aware UI", "Polished visuals"],
-  },
-  {
-    icon: LineChart,
-    title: "Design Systems",
-    description:
-      "Reusable systems that keep digital experiences cohesive as they scale.",
-    benefits: ["Complex data UI", "Dashboard systems", "Workflow design"],
-  },
-  {
-    icon: Layers3,
-    title: "Design Systems",
-    description:
-      "Scalable component libraries that keep products consistent and easy to extend.",
-    benefits: ["Reusable components", "Consistency", "Design governance"],
-  },
-];
-
-export const processSteps = [
-  {
-    step: "01",
-    title: "Discovery",
-    description:
-      "Understand goals, audience, and constraints before design starts.",
-  },
-  {
-    step: "02",
-    title: "Research",
-    description:
-      "Look at the audience, market, and product context before shaping the direction.",
-  },
-  {
-    step: "03",
-    title: "Strategy",
-    description:
-      "Align structure, messaging, and visual goals into one clear plan.",
-  },
-  {
-    step: "04",
-    title: "Design",
-    description: "Create editorial layouts, components, and visual direction.",
-  },
-  {
-    step: "05",
-    title: "Development",
-    description: "Build responsive experiences with careful motion and polish.",
-  },
-  {
-    step: "06",
-    title: "Testing",
-    description:
-      "Review accessibility, performance, and cross-device behavior.",
-  },
-  {
-    step: "07",
-    title: "Launch",
-    description: "Ship smoothly and continue refining after release.",
-  },
-  {
-    step: "08",
-    title: "Support",
-    description: "Stay available after release to keep the experience sharp.",
-  },
-];
-
-export const aboutMetrics = [
-  { value: 50, label: "Projects Delivered", suffix: "+" },
-  { value: 25, label: "Happy Clients", suffix: "+" },
-  { value: 99, label: "Client Satisfaction", suffix: "%" },
-];
-
-export const testimonials = [
-  {
-    name: "Aarav Mehta",
-    position: "Founder",
-    company: "NovaRetail",
-    photo:
-      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80",
-    review:
-      "Devotech Solutions translated our rough concept into a polished digital product that feels premium and performs flawlessly.",
-  },
-  {
-    name: "Sophia Carter",
-    position: "Product Director",
-    company: "PulseFrame",
-    photo:
-      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80",
-    review:
-      "The team brought strong product thinking, excellent communication, and a design system that scaled with our roadmap.",
-  },
-  {
-    name: "Daniel Wong",
-    position: "CEO",
-    company: "CloudSail",
-    photo:
-      "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80",
-    review:
-      "We saw a measurable improvement in conversions after launch. The attention to detail was exactly what we needed.",
-  },
-];
-
-export const teamMembers = [
-  {
-    name: "Riya Sharma",
-    role: "Founder & Creative Director",
-    photo:
-      "https://images.unsplash.com/photo-1550525811-e5869dd03032?auto=format&fit=crop&w=600&q=80",
-    social: {
-      linkedin: "#",
-      github: "#",
-      instagram: "#",
-    },
-  },
-  {
-    name: "Arjun Patel",
-    role: "Senior Full-Stack Developer",
-    photo:
-      "https://images.unsplash.com/photo-1504593811423-6dd665756598?auto=format&fit=crop&w=600&q=80",
-    social: {
-      linkedin: "#",
-      github: "#",
-      instagram: "#",
-    },
-  },
-  {
-    name: "Meera Iyer",
-    role: "Product Strategist",
-    photo:
-      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=80",
-    social: {
-      linkedin: "#",
-      github: "#",
-      instagram: "#",
-    },
-  },
-];
-
-export const values = [
-  {
-    title: "Innovation",
-    description:
-      "We explore ideas carefully, then shape them into meaningful experiences.",
-  },
-  {
-    title: "Quality",
-    description:
-      "Every interaction is refined with performance, accessibility, and polish in mind.",
-  },
-  {
-    title: "Transparency",
-    description:
-      "We communicate clearly, share progress honestly, and keep outcomes measurable.",
-  },
-  {
-    title: "Collaboration",
-    description: "We work alongside clients as partners, not just vendors.",
-  },
-  {
-    title: "Customer Success",
-    description:
-      "Our goal is to create long-term product wins that compound over time.",
-  },
-];
-
-export const milestones = [
-  {
-    year: "2022",
-    title: "Company Founded",
-    description:
-      "Devotech Solutions began as a focused studio building clean web experiences and products.",
-  },
-  {
-    year: "2023",
-    title: "First Major Client",
-    description:
-      "We delivered our first full-scale platform for a growing startup brand.",
-  },
-  {
-    year: "2024",
-    title: "Expansion",
-    description:
-      "Our work expanded into design systems, premium websites, and product interfaces.",
-  },
-  {
-    year: "2026",
-    title: "Current Growth",
-    description:
-      "We continue to support ambitious companies with refined digital products.",
-  },
-];
-
-export const portfolioProjects = [
-  {
-    title: "NovaCommerce",
-    clientName: "Nova Retail",
-    category: "web development",
-    technologies: ["React", "Node.js", "MongoDB", "Tailwind CSS"],
-    description:
-      "A luxury e-commerce storefront designed to feel polished, fast, and credible.",
-    caseStudy:
-      "Designed for a premium retail brand that needed a faster storefront and a stronger visual story.",
-    image:
-      "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1200&q=80",
-    liveDemo: "#",
-    github: "#",
-  },
-  {
-    title: "PulseDesk",
-    clientName: "PulseFrame",
-    category: "web development",
-    technologies: ["React", "Express", "Firebase", "Framer Motion"],
-    description:
-      "A refined operations dashboard with a calm visual language and strong hierarchy.",
-    caseStudy:
-      "A product dashboard built to reduce cognitive load and keep teams focused on key metrics.",
-    image:
-      "https://images.unsplash.com/photo-1522542550221-31fd19575a2d?auto=format&fit=crop&w=1200&q=80",
-    liveDemo: "#",
-    github: "#",
-  },
-  {
-    title: "StudioFlow",
-    clientName: "StudioFlow Collective",
-    category: "ui/ux design",
-    technologies: ["Figma", "Design System", "Prototyping"],
-    description:
-      "A creative studio concept centered on trust, editorial rhythm, and space.",
-    caseStudy:
-      "An identity and interface concept for a design studio that wanted a more elevated digital presence.",
-    image:
-      "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1200&q=80",
-    liveDemo: "#",
-    github: "#",
-  },
-  {
-    title: "FinEdge",
-    clientName: "FinEdge Capital",
-    category: "web development",
-    technologies: ["React", "TypeScript", "API Integration", "Tailwind CSS"],
-    description:
-      "A fintech interface that surfaces insights quickly without visual noise.",
-    caseStudy:
-      "A finance product interface focused on confidence, clarity, and quick decision-making.",
-    image:
-      "https://images.unsplash.com/photo-1554224154-26032e1c1b53?auto=format&fit=crop&w=1200&q=80",
-    liveDemo: "#",
-    github: "#",
-  },
-  {
-    title: "RetailMuse",
-    clientName: "Muse Home",
-    category: "ui/ux design",
-    technologies: ["User Research", "Wireframing", "Interaction Design"],
-    description:
-      "A retail experience concept shaped around discovery, storytelling, and conversion.",
-    caseStudy:
-      "A luxury retail journey that balances inspiration, product discovery, and conversion.",
-    image:
-      "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=80",
-    liveDemo: "#",
-    github: "#",
-  },
-  {
-    title: "AgencyGrid",
-    clientName: "Devotech Studio",
-    category: "web development",
-    technologies: ["React", "Node.js", "Tailwind CSS", "SEO"],
-    description:
-      "A modern agency website focused on positioning, motion, and performance.",
-    caseStudy:
-      "An agency site concept for a brand that wanted an editorial, premium digital presence.",
-    image:
-      "https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1200&q=80",
-    liveDemo: "#",
-    github: "#",
-  },
-];
-
-export const socialLinks = [
-  { label: "LinkedIn", href: "#", icon: MessageCircleMore },
-  { label: "GitHub", href: "#", icon: Code2 },
-  { label: "Instagram", href: "#", icon: WandSparkles },
-  { label: "Facebook", href: "#", icon: Facebook },
-];
-
-export const footerServiceLinks = [
-  "Web Development",
-  "UI/UX Design",
-  "Web Applications",
-  "Maintenance & Support",
-];
-
-export const footerQuickLinks = navLinks;
 
 export const contactDetails = {
   email: "devotechsolutions@gmail.com",
 };
 
-export const serviceOptions = [
-  "Custom Website Development",
-  "Business Website",
-  "Web Application",
-  "E-Commerce Development",
-  "UI/UX Design",
-  "Maintenance & Support",
+export const productsData = {
+  vastron: {
+    id: "vastron",
+    name: "VASTRON",
+    category: "Textile Manufacturing Management Software",
+    headline: "Complete Control Over Textile Manufacturing.",
+    description:
+      "VASTRON is an industry-focused textile manufacturing management platform designed to digitise weaving operations and simplify factory management.",
+    route: "/products/vastron",
+    capabilities: [
+      "Loom Production Management",
+      "Machine Efficiency Monitoring",
+      "Yarn Management",
+      "Beam Management",
+      "Quality Management",
+      "Employee & Payroll Management",
+      "Production Analytics",
+    ],
+    problemsSolved: [
+      {
+        title: "Fragmented Shift & Loom Tracking",
+        description:
+          "Replaces manual paper registers and delayed shift tallies with structured, shift-by-shift loom production and pick tracking.",
+      },
+      {
+        title: "Hidden Machine Efficiency Losses",
+        description:
+          "Surfaces stoppage reasons, warp/weft breaks, and low-efficiency looms early so floor supervisors can act before output drops.",
+      },
+      {
+        title: "Disconnected Yarn & Beam Inventory",
+        description:
+          "Connects yarn inward, sizing/warping, beam allocation, and loom consumption into one traceable material flow.",
+      },
+      {
+        title: "Complex Weaver Payroll Calculations",
+        description:
+          "Automates meter-based, pick-based, and efficiency-linked wage calculations directly from verified production logs.",
+      },
+    ],
+    featureDetails: [
+      {
+        title: "Loom Production Management",
+        description:
+          "Record and monitor shift-wise production across every loom shed, tracking meters woven, RPM, picks, and operator assignments.",
+      },
+      {
+        title: "Machine Efficiency Monitoring",
+        description:
+          "Track real-time and historical loom efficiency percentages, stoppage durations, and maintenance alerts across machine groups.",
+      },
+      {
+        title: "Yarn & Beam Management",
+        description:
+          "Manage yarn stock by count and lot, track beam gaiting and remaining length, and prevent unexpected material shortages.",
+      },
+      {
+        title: "Quality Management",
+        description:
+          "Log fabric inspection points, defect classifications, and grading records per beam or piece to maintain consistent dispatch quality.",
+      },
+      {
+        title: "Employee & Payroll Management",
+        description:
+          "Link attendance, shift allocations, and piece-rate or meter-rate production directly to accurate payroll summaries.",
+      },
+      {
+        title: "Production Analytics",
+        description:
+          "View daily, weekly, and monthly output trends, shed-level comparisons, and actionable operational summaries.",
+      },
+    ],
+    benefits: [
+      "Unified visibility across weaving sheds, beams, and yarn stock",
+      "Faster, error-free shift reporting and payroll preparation",
+      "Clear accountability from yarn inward to finished fabric dispatch",
+      "Designed specifically for practical textile floor workflows",
+    ],
+  },
+  twistra: {
+    id: "twistra",
+    name: "TWISTRA",
+    category: "TFO Job Work Management Software",
+    headline: "Smarter Management for TFO Operations.",
+    description:
+      "TWISTRA is a specialised TFO job work management platform designed to simplify yarn inward tracking, twisting production, roll management, and job work operations.",
+    route: "/products/twistra",
+    capabilities: [
+      "Yarn Inward Management",
+      "Job Work Tracking",
+      "Roll-wise Production Records",
+      "Weight Management",
+      "TPM & S/Z Tracking",
+      "Production Reports",
+    ],
+    problemsSolved: [
+      {
+        title: "Untracked Party-Wise Yarn Lots",
+        description:
+          "Eliminates confusion across multiple client job work lots by logging every inward challan, yarn type, and lot reference cleanly.",
+      },
+      {
+        title: "Weight Discrepancies & Wastage Blind Spots",
+        description:
+          "Tracks gross, tare, and net weights from inward receipt through twisting output to reconcile wastage accurately.",
+      },
+      {
+        title: "Manual Roll & Doft Record Keeping",
+        description:
+          "Replaces scattered notebooks with structured roll-wise production logs tied to specific TFO machines and operators.",
+      },
+      {
+        title: "TPM & Twist Direction Errors",
+        description:
+          "Enforces clear specification tracking for Twists Per Meter (TPM) and S/Z twist direction on every job work order.",
+      },
+    ],
+    featureDetails: [
+      {
+        title: "Yarn Inward Management",
+        description:
+          "Capture party-wise yarn inward entries with lot numbers, denier/count, cone counts, and verified net weights.",
+      },
+      {
+        title: "Job Work Tracking",
+        description:
+          "Monitor every client order from raw yarn receipt through twisting allocation, partial dispatches, and completion status.",
+      },
+      {
+        title: "Roll-wise Production Records",
+        description:
+          "Maintain granular records for every produced roll or cheese, including machine number, shift, operator, and weight.",
+      },
+      {
+        title: "Weight Management",
+        description:
+          "Reconcile inward yarn weight against twisted output weight, process loss, and balance stock in real time.",
+      },
+      {
+        title: "TPM & S/Z Tracking",
+        description:
+          "Specify and verify exact TPM targets and S or Z twist directions per job order to prevent costly production mistakes.",
+      },
+      {
+        title: "Production Reports",
+        description:
+          "Generate party-wise job work summaries, machine output logs, and dispatch-ready weight reports in seconds.",
+      },
+    ],
+    benefits: [
+      "Complete traceability for every party lot and job work challan",
+      "Accurate net weight reconciliation and reduced process loss",
+      "Error-free TPM and S/Z twist specification enforcement",
+      "Faster billing and party-wise production reporting",
+    ],
+  },
+};
+
+export const whatWeBuild = [
+  {
+    number: "01",
+    title: "Custom Manufacturing Software",
+    description:
+      "Bespoke production, inventory, and floor-management systems engineered around your exact factory workflows and machinery.",
+  },
+  {
+    number: "02",
+    title: "Industry-Specific ERP Solutions",
+    description:
+      "Cohesive resource planning platforms connecting raw material inward, production scheduling, quality control, and dispatch.",
+  },
+  {
+    number: "03",
+    title: "Business Process Digitisation",
+    description:
+      "Structured transition from paper registers and fragmented spreadsheets into reliable, searchable digital systems.",
+  },
+  {
+    number: "04",
+    title: "Web Application Development",
+    description:
+      "Fast, secure, browser-based operational portals and management consoles accessible across offices and factory floors.",
+  },
+  {
+    number: "05",
+    title: "Business Automation",
+    description:
+      "Automated calculations, shift summaries, payroll prep, and report generation that eliminate repetitive manual entry.",
+  },
+  {
+    number: "06",
+    title: "Custom Software Integration",
+    description:
+      "Seamless bridges between existing accounting tools, weighing scales, machine data, and modern cloud applications.",
+  },
 ];
 
-export const projectTypeOptions = [
-  "Brand Website",
-  "Business Website",
-  "Web Application",
-  "E-Commerce Store",
-  "UI/UX Design",
-  "Consultation",
+export const whyDevoTech = [
+  {
+    code: "01",
+    title: "Industry-Focused Approach",
+    description:
+      "We study real factory floor operations—from weaving sheds to TFO twisting units—so the software speaks your industry's language.",
+  },
+  {
+    code: "02",
+    title: "Practical Business Solutions",
+    description:
+      "Every screen and workflow is designed to solve day-to-day operational bottlenecks rather than adding unnecessary complexity.",
+  },
+  {
+    code: "03",
+    title: "Modern Technology",
+    description:
+      "Built on reliable, contemporary web and cloud architectures that deliver speed, data integrity, and long-term maintainability.",
+  },
+  {
+    code: "04",
+    title: "Scalable Architecture",
+    description:
+      "Systems structured to grow smoothly as you add more machines, shifts, units, or business locations.",
+  },
+  {
+    code: "05",
+    title: "User-Friendly Experiences",
+    description:
+      "Clean, intuitive interfaces that floor supervisors, operators, and management teams can adopt with minimal training.",
+  },
+  {
+    code: "06",
+    title: "Continuous Improvement",
+    description:
+      "We partner with businesses beyond launch—refining features and workflows as operational needs evolve.",
+  },
 ];
 
-export const budgetOptions = [
-  "Under $5k",
-  "$5k - $10k",
-  "$10k - $20k",
-  "$20k - $50k",
-  "$50k+",
+export const ourApproach = [
+  {
+    step: "01",
+    title: "Understand",
+    description: "Understand business operations and challenges.",
+  },
+  {
+    step: "02",
+    title: "Analyse",
+    description: "Identify opportunities for digital transformation.",
+  },
+  {
+    step: "03",
+    title: "Develop",
+    description: "Build customised software solutions.",
+  },
+  {
+    step: "04",
+    title: "Deliver",
+    description: "Deploy reliable solutions and continuously improve them.",
+  },
 ];
 
-export const timeSlotOptions = [
-  "09:00 AM",
-  "10:30 AM",
-  "12:00 PM",
-  "02:00 PM",
-  "04:00 PM",
-  "05:30 PM",
+export const inquiryOptions = [
+  "VASTRON – Textile Manufacturing Software",
+  "TWISTRA – TFO Job Work Software",
+  "Custom Manufacturing Software",
+  "Industry-Specific ERP Solution",
+  "Process Digitisation / Automation",
+  "General Inquiry",
 ];

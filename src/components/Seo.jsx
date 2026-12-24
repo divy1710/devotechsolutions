@@ -1,8 +1,9 @@
 import { useEffect } from "react";
 
-const DEFAULT_TITLE = "Devotech Solutions | Web Development & UI/UX Design";
+const DEFAULT_TITLE =
+  "DevoTech Solutions | Engineering Software for Smarter Manufacturing";
 const DEFAULT_DESCRIPTION =
-  "Devotech Solutions builds premium web experiences and UI/UX systems for startups, businesses, and enterprises.";
+  "DevoTech Solutions builds industry-focused software solutions for manufacturing, including VASTRON textile manufacturing software and TWISTRA TFO job work management software.";
 
 function updateMeta(selector, attribute, value) {
   let element = document.querySelector(selector);
@@ -23,7 +24,7 @@ function updateMeta(selector, attribute, value) {
 export default function Seo({ title, description, keywords = "" }) {
   useEffect(() => {
     const resolvedTitle = title
-      ? `${title} | Devotech Solutions`
+      ? `${title} | DevoTech Solutions`
       : DEFAULT_TITLE;
     const resolvedDescription = description || DEFAULT_DESCRIPTION;
 
@@ -34,7 +35,7 @@ export default function Seo({ title, description, keywords = "" }) {
       'meta[name="keywords"]',
       "content",
       keywords ||
-        "web development, UI UX design, software agency, SaaS design, React",
+        "DevoTech Solutions, manufacturing software, VASTRON, textile manufacturing software, TWISTRA, TFO job work software, industrial ERP",
     );
     updateMeta('meta[property="og:title"]', "content", resolvedTitle);
     updateMeta(
@@ -42,7 +43,7 @@ export default function Seo({ title, description, keywords = "" }) {
       "content",
       resolvedDescription,
     );
-    updateMeta('meta[name="theme-color"]', "content", "#FAF5EE");
+    updateMeta('meta[name="theme-color"]', "content", "#0B192C");
   }, [title, description, keywords]);
 
   return null;

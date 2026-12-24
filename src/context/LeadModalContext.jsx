@@ -4,15 +4,29 @@ const LeadModalContext = createContext(null);
 
 export function LeadModalProvider({ children }) {
   const [activeModal, setActiveModal] = useState(null);
+  const [selectedProduct, setSelectedProduct] = useState(
+    "VASTRON – Textile Manufacturing Software",
+  );
 
   const value = useMemo(
     () => ({
       activeModal,
-      openConsultation: () => setActiveModal("consultation"),
-      openBooking: () => setActiveModal("booking"),
+      selectedProduct,
+      openDemoModal: (productLabel) => {
+        if (productLabel) {
+          setSelectedProduct(productLabel);
+        }
+        setActiveModal("demo");
+      },
+      openConsultation: (productLabel) => {
+        if (productLabel) {
+          setSelectedProduct(productLabel);
+        }
+        setActiveModal("demo");
+      },
       closeModal: () => setActiveModal(null),
     }),
-    [activeModal],
+    [activeModal, selectedProduct],
   );
 
   return (

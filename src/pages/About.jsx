@@ -1,294 +1,109 @@
-import { motion } from "framer-motion";
-import { ArrowRight, Github, Instagram, Linkedin, Twitter } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Container from "../components/Container";
+import Button from "../components/Button";
 import SectionHeading from "../components/SectionHeading";
 import Seo from "../components/Seo";
-import Button from "../components/Button";
-import CTASection from "../components/CTASection";
-import {
-  aboutMetrics,
-  milestones,
-  whyChooseUs,
-  teamMembers,
-  values,
-} from "../data/siteData";
-import { useLeadModals } from "../context/LeadModalContext";
-
-function TeamCard({ member }) {
-  const socials = [
-    { icon: Linkedin, label: "LinkedIn", href: member.social.linkedin },
-    { icon: Github, label: "GitHub", href: member.social.github },
-    { icon: Instagram, label: "Instagram", href: member.social.instagram },
-    { icon: Twitter, label: "Twitter", href: "#" },
-  ];
-
-  return (
-    <motion.article
-      whileHover={{ y: -8 }}
-      className="overflow-hidden rounded-[1.9rem] border border-brand-border bg-white/70 shadow-sm"
-    >
-      <div className="aspect-[4/4.2] overflow-hidden">
-        <img
-          src={member.photo}
-          alt={member.name}
-          className="h-full w-full object-cover"
-          loading="lazy"
-        />
-      </div>
-      <div className="p-6">
-        <p className="text-xs uppercase tracking-[0.24em] text-brand-primary">
-          Team
-        </p>
-        <h3 className="mt-3 font-serif text-3xl italic text-brand-text">
-          {member.name}
-        </h3>
-        <p className="mt-2 text-sm text-brand-text/65">{member.role}</p>
-        <div className="mt-5 flex items-center gap-3">
-          {socials.map((social) => {
-            const Icon = social.icon;
-            return (
-              <a
-                key={social.label}
-                href={social.href}
-                aria-label={social.label}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-brand-border bg-white/80 text-brand-text transition hover:-translate-y-0.5 hover:bg-white"
-              >
-                <Icon className="h-4 w-4" />
-              </a>
-            );
-          })}
-        </div>
-      </div>
-    </motion.article>
-  );
-}
+import Reveal from "../components/Reveal";
+import { ourApproach, whyDevoTech } from "../data/siteData";
 
 export default function About() {
-  const { openConsultation } = useLeadModals();
-
   return (
     <>
       <Seo
-        title="About"
-        description="Learn about Devotech Solutions, our mission, vision, values, team, and growth timeline."
-        keywords="about Devotech Solutions, creative agency, editorial design studio, software company"
+        title="About Us"
+        description="DevoTech Solutions is a software development company focused on building customised software solutions for the manufacturing industry."
       />
 
-      <section className="py-14 lg:py-24">
+      <section className="border-b border-brand-border bg-white py-16 lg:py-24">
         <Container>
-          <div className="grid gap-12 lg:grid-cols-[0.96fr_1.04fr] lg:items-center">
-            <div className="space-y-6">
-              <span className="section-label">About</span>
-              <h1 className="max-w-3xl font-serif text-5xl leading-[0.95] tracking-tight text-brand-text sm:text-6xl lg:text-[5.2rem]">
-                A studio built for brands that want to feel{" "}
-                <span className="editorial-heading">premium</span>
-              </h1>
-              <p className="max-w-2xl text-base leading-8 text-brand-text/70 sm:text-lg">
-                Devotech Solutions is a modern software development agency
-                specializing in Web Development and UI/UX Design. We help
-                startups, businesses, and enterprises transform ideas into
-                refined digital products through disciplined technology and
-                exceptional user experiences.
+          <Reveal>
+            <span className="section-eyebrow">About DevoTech Solutions</span>
+            <h1 className="mt-5 max-w-3xl text-4xl font-extrabold tracking-tight text-brand-navy sm:text-5xl">
+              Technology Built Around Industry.
+            </h1>
+            <div className="mt-6 max-w-3xl space-y-4 text-base leading-relaxed text-brand-text-secondary sm:text-lg">
+              <p>
+                DevoTech Solutions is a software development company focused on
+                building customised software solutions for the manufacturing
+                industry. We aim to digitise and simplify industrial operations
+                through modern, reliable, scalable, and user-friendly
+                technology.
               </p>
-              <div className="flex flex-wrap gap-3">
-                <Button to="/services" size="lg">
-                  Explore Services
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
-                <Button
-                  onClick={openConsultation}
-                  variant="secondary"
-                  size="lg"
-                >
-                  Schedule a Consultation
-                </Button>
-              </div>
+              <p>
+                Our mission is to bridge the gap between traditional
+                manufacturing processes and modern digital technology—ensuring
+                technology adapts to businesses, not the other way around.
+              </p>
             </div>
-            <div className="overflow-hidden rounded-[2rem] border border-brand-border bg-white/70 p-3 shadow-sm">
-              <img
-                src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1200&q=80"
-                alt="Editorial studio workspace"
-                className="h-[420px] w-full rounded-[1.6rem] object-cover sm:h-[520px]"
-              />
+            <div className="mt-8 flex flex-wrap gap-3.5">
+              <Button to="/products/vastron" variant="primary" size="lg">
+                Explore VASTRON
+                <ArrowRight className="h-4 w-4" />
+              </Button>
+              <Button to="/products/twistra" variant="secondary" size="lg">
+                Explore TWISTRA
+              </Button>
             </div>
-          </div>
+          </Reveal>
         </Container>
       </section>
 
-      <section className="py-8">
+      <section className="py-20 lg:py-24">
         <Container>
-          <div className="grid gap-4 sm:grid-cols-3">
-            {aboutMetrics.map((metric) => (
-              <motion.div
-                key={metric.label}
-                whileHover={{ y: -4 }}
-                className="rounded-[1.8rem] border border-brand-border bg-white/70 p-6 text-center shadow-sm"
-              >
-                <div className="font-serif text-5xl italic text-brand-text">
-                  {metric.value}
-                  {metric.suffix}
+          <Reveal>
+            <SectionHeading
+              eyebrow="Why DevoTech"
+              title="Built With Industry in Mind."
+            />
+          </Reveal>
+
+          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {whyDevoTech.map((item, index) => (
+              <Reveal key={item.code} delay={index * 0.05}>
+                <div className="h-full rounded-2xl border border-brand-border bg-white p-7 shadow-soft">
+                  <span className="font-mono text-xs font-bold text-brand-primary">
+                    {item.code}
+                  </span>
+                  <h3 className="mt-3 text-lg font-bold text-brand-navy">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-brand-text-secondary">
+                    {item.description}
+                  </p>
                 </div>
-                <p className="mt-2 text-xs uppercase tracking-[0.22em] text-brand-text/55">
-                  {metric.label}
-                </p>
-              </motion.div>
+              </Reveal>
             ))}
           </div>
         </Container>
       </section>
 
-      <section className="py-16 lg:py-24">
+      <section className="border-t border-brand-border bg-white py-20 lg:py-24">
         <Container>
-          <div className="grid gap-8 lg:grid-cols-[1fr_1fr]">
-            <motion.div
-              whileHover={{ y: -6 }}
-              className="glass-panel rounded-[2rem] p-7"
-            >
-              <p className="text-xs uppercase tracking-[0.24em] text-brand-primary">
-                Mission
-              </p>
-              <h2 className="mt-4 font-serif text-4xl italic text-brand-text">
-                Empower businesses through thoughtful digital craftsmanship
-              </h2>
-              <p className="mt-4 text-base leading-8 text-brand-text/70">
-                We design and build digital products that balance strategy,
-                usability, and visual restraint so every interaction feels
-                intentional.
-              </p>
-            </motion.div>
-            <motion.div
-              whileHover={{ y: -6 }}
-              className="glass-panel rounded-[2rem] p-7"
-            >
-              <p className="text-xs uppercase tracking-[0.24em] text-brand-primary">
-                Vision
-              </p>
-              <h2 className="mt-4 font-serif text-4xl italic text-brand-text">
-                Become a trusted global technology partner
-              </h2>
-              <p className="mt-4 text-base leading-8 text-brand-text/70">
-                Our vision is to support ambitious teams with premium execution,
-                clear communication, and a product mindset that compounds over
-                time.
-              </p>
-            </motion.div>
-          </div>
-        </Container>
-      </section>
+          <Reveal>
+            <SectionHeading
+              eyebrow="Our Approach"
+              title="How We Deliver Industrial Software."
+              align="center"
+            />
+          </Reveal>
 
-      <section className="py-16 lg:py-24">
-        <Container>
-          <SectionHeading
-            eyebrow="Core Values"
-            title="The principles behind every engagement"
-            description="We keep the team aligned around a small set of values that make execution sharper and collaboration more effective."
-          />
-          <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-5">
-            {values.map((value) => (
-              <motion.article
-                key={value.title}
-                whileHover={{ y: -6 }}
-                className="rounded-[1.8rem] border border-brand-border bg-white/70 p-6 shadow-sm"
-              >
-                <h3 className="font-serif text-3xl italic text-brand-text">
-                  {value.title}
-                </h3>
-                <p className="mt-3 text-sm leading-7 text-brand-text/70">
-                  {value.description}
-                </p>
-              </motion.article>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      <section className="py-16 lg:py-24">
-        <Container>
-          <SectionHeading
-            eyebrow="Team"
-            title="A focused team that blends product thinking with craft"
-            description="A small, specialized group that keeps the work personal, direct, and consistently premium."
-          />
-          <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {teamMembers.map((member) => (
-              <TeamCard key={member.name} member={member} />
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      <section className="py-16 lg:py-24">
-        <Container>
-          <SectionHeading
-            eyebrow="Timeline"
-            title="A short path of deliberate growth"
-            description="Each milestone raised the quality bar and sharpened our sense of what premium digital work should feel like."
-          />
-          <div className="mt-12 space-y-4">
-            {milestones.map((milestone) => (
-              <motion.article
-                key={milestone.year}
-                whileHover={{ x: 4 }}
-                className="rounded-[1.8rem] border border-brand-border bg-white/70 p-6 shadow-sm"
-              >
-                <div className="grid gap-4 md:grid-cols-[120px_1fr] md:items-start">
-                  <div>
-                    <p className="font-serif text-4xl italic text-brand-text">
-                      {milestone.year}
-                    </p>
-                    <span className="mt-2 inline-flex rounded-full border border-brand-border bg-white/70 px-3 py-1 text-xs uppercase tracking-[0.22em] text-brand-text/55">
-                      Milestone
-                    </span>
-                  </div>
-                  <div>
-                    <h3 className="font-serif text-3xl italic text-brand-text">
-                      {milestone.title}
-                    </h3>
-                    <p className="mt-3 max-w-3xl text-sm leading-8 text-brand-text/70">
-                      {milestone.description}
-                    </p>
-                  </div>
+          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {ourApproach.map((phase, index) => (
+              <Reveal key={phase.step} delay={index * 0.06}>
+                <div className="rounded-2xl border border-brand-border bg-brand-background p-6">
+                  <span className="font-mono text-sm font-bold text-brand-primary">
+                    {phase.step}
+                  </span>
+                  <h3 className="mt-3 text-xl font-bold text-brand-navy">
+                    {phase.title}
+                  </h3>
+                  <p className="mt-2 text-sm text-brand-text-secondary">
+                    {phase.description}
+                  </p>
                 </div>
-              </motion.article>
+              </Reveal>
             ))}
           </div>
-        </Container>
-      </section>
-
-      <section className="py-16 lg:py-24">
-        <Container>
-          <SectionHeading
-            eyebrow="Why Devotech Solutions"
-            title="The reasons clients choose us for premium digital work"
-            description="An editorial mix of craftsmanship, collaboration, and measurable delivery discipline."
-          />
-          <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-            {whyChooseUs.map((item) => (
-              <motion.article
-                key={item.title}
-                whileHover={{ y: -6 }}
-                className="rounded-[1.8rem] border border-brand-border bg-white/70 p-6 shadow-sm"
-              >
-                <h3 className="font-serif text-3xl italic text-brand-text">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-sm leading-7 text-brand-text/70">
-                  {item.description}
-                </p>
-              </motion.article>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      <section className="py-8 sm:py-12 lg:py-16">
-        <Container>
-          <CTASection
-            title="Have a project in mind?"
-            description="Start the conversation and we’ll respond by email with the next practical step."
-            buttonText="Schedule a Consultation"
-            onButtonClick={openConsultation}
-          />
         </Container>
       </section>
     </>

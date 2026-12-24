@@ -22,11 +22,10 @@ export default function BackToTopButton() {
     <button
       type="button"
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className="fixed bottom-6 left-6 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full border border-brand-border bg-white/80 text-brand-text shadow-soft backdrop-blur-xl transition hover:-translate-y-0.5 hover:bg-white"
+      className="fixed bottom-6 right-6 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full border border-brand-border bg-white text-brand-navy shadow-card transition hover:-translate-y-0.5 hover:border-brand-primary/40 hover:text-brand-primary"
       aria-label="Back to top"
     >
       <ArrowUp className="h-4 w-4" />
     </button>
   );
 }
-

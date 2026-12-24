@@ -1,133 +1,87 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { X } from "lucide-react";
+import { X, Send, CheckCircle2 } from "lucide-react";
 import Button from "./Button";
-import {
-  budgetOptions,
-  projectTypeOptions,
-  timeSlotOptions,
-} from "../data/siteData";
+import { inquiryOptions } from "../data/siteData";
 import { submitLead, supportEmail } from "../utils/email";
 import { useLeadModals } from "../context/LeadModalContext";
 
-const initialConsultation = {
-  name: "",
-  email: "",
-  projectType: projectTypeOptions[0],
-  budget: budgetOptions[0],
-  message: "",
-  companyWebsite: "",
-};
+const inputClass =
+  "w-full rounded-lg border border-brand-border bg-slate-50/70 px-3.5 py-2.5 text-sm text-brand-navy outline-none transition placeholder:text-slate-400 focus:border-brand-primary focus:bg-white focus:ring-2 focus:ring-brand-primary/15";
 
-const initialBooking = {
-  name: "",
-  email: "",
-  preferredDate: "",
-  preferredTime: timeSlotOptions[0],
-  requirements: "",
-  companyWebsite: "",
-};
-
-function fieldClassName(hasError) {
-  return `w-full rounded-2xl border px-4 py-3 outline-none transition placeholder:text-brand-text/35 bg-brand-background text-brand-text ${hasError ? "border-red-300 focus:border-red-400" : "border-brand-border focus:border-brand-primary/50"}`;
-}
+const quickChips = [
+  { label: "VASTRON Demo", value: "VASTRON – Textile Manufacturing Software" },
+  { label: "TWISTRA Demo", value: "TWISTRA – TFO Job Work Software" },
+  { label: "Custom Software", value: "Custom Manufacturing Software" },
+];
 
 export default function LeadModal() {
-  const { activeModal, closeModal } = useLeadModals();
+  const { activeModal, selectedProduct, closeModal } = useLeadModals();
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
-  const [formData, setFormData] = useState(initialConsultation);
-
-  const mode = activeModal;
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    company: "",
+    interest: selectedProduct || inquiryOptions[0],
+    message: "",
+    companyWebsite: "",
+  });
 
   useEffect(() => {
-    if (!mode) {
-      setFormData(initialConsultation);
+    if (activeModal) {
+      setFormData({
+        name: "",
+        email: "",
+        company: "",
+        interest: selectedProduct || inquiryOptions[0],
+        message: "",
+        companyWebsite: "",
+      });
       setLoading(false);
       setSubmitted(false);
       setError("");
-      return;
     }
-
-    setFormData(mode === "booking" ? initialBooking : initialConsultation);
-    setLoading(false);
-    setSubmitted(false);
-    setError("");
-  }, [mode]);
-
-  const subject = useMemo(() => {
-    if (mode === "booking") {
-      return "Devotech Solutions Consultation Booking";
-    }
-
-    return "Devotech Solutions Get Started Inquiry";
-  }, [mode]);
+  }, [activeModal, selectedProduct]);
 
   const handleChange = (event) => {
     const { name, value } = event.target;
     setFormData((current) => ({ ...current, [name]: value }));
   };
 
-  const validate = () => {
-    if (formData.companyWebsite) {
-      return "Spam protection triggered.";
-    }
-
-    if (!formData.name || !formData.email) {
-      return "Please complete the required fields.";
-    }
-
-    if (mode === "booking") {
-      if (!formData.preferredDate || !formData.requirements) {
-        return "Please share your preferred date and project requirements.";
-      }
-      return "";
-    }
-
-    if (!formData.message) {
-      return "Please include a short project message.";
-    }
-
-    return "";
-  };
-
   const handleSubmit = async (event) => {
     event.preventDefault();
-    const validationError = validate();
-
-    if (validationError) {
-      setError(validationError);
+    if (formData.companyWebsite) {
+      setError("Spam protection triggered.");
+      return;
+    }
+    if (!formData.name || !formData.email || !formData.company || !formData.message) {
+      setError("Please fill in all required fields.");
       return;
     }
 
     setLoading(true);
     setError("");
 
-    const endpoint = import.meta.env.VITE_LEAD_FORM_ENDPOINT;
-    const isBooking = mode === "booking";
-    const body = isBooking
-      ? [
-          `Name: ${formData.name}`,
-          `Email: ${formData.email}`,
-          `Preferred Date: ${formData.preferredDate}`,
-          `Preferred Time: ${formData.preferredTime}`,
-          "",
-          "Project Requirements:",
-          formData.requirements,
-        ].join("\n")
-      : [
-          `Name: ${formData.name}`,
-          `Email: ${formData.email}`,
-          `Project Type: ${formData.projectType}`,
-          `Budget: ${formData.budget}`,
-          "",
-          "Message:",
-          formData.message,
-        ].join("\n");
+    const subject = `Demo Request: ${formData.interest} (${formData.company})`;
+    const body = [
+      `Name: ${formData.name}`,
+      `Email: ${formData.email}`,
+      `Company: ${formData.company}`,
+      `Product / Area of Interest: ${formData.interest}`,
+      "",
+      "Message:",
+      formData.message,
+    ].join("\n");
 
     try {
-      await submitLead({ endpoint, subject, body, payload: formData });
+      await submitLead({
+        endpoint: import.meta.env.VITE_LEAD_FORM_ENDPOINT,
+        subject,
+        body,
+        payload: formData,
+      });
       setSubmitted(true);
     } catch (submitError) {
       setError(submitError.message || "Unable to submit the form right now.");
@@ -136,76 +90,68 @@ export default function LeadModal() {
     }
   };
 
-  const title = mode === "booking" ? "Schedule a Consultation" : "Get Started";
-  const intro =
-    mode === "booking"
-      ? "Reserve a consultation and share the project direction before we meet."
-      : "Tell us what you want to build and we’ll open the conversation by email.";
-
   return (
     <AnimatePresence>
-      {mode ? (
+      {activeModal ? (
         <motion.div
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-brand-text/35 px-4 py-8 backdrop-blur-sm"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-brand-navy/65 px-4 py-8 backdrop-blur-sm"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={closeModal}
         >
           <motion.div
-            className="relative w-full max-w-2xl overflow-hidden rounded-[2rem] border border-brand-border bg-brand-background shadow-[0_30px_90px_rgba(102,79,62,0.18)]"
-            initial={{ opacity: 0, y: 18, scale: 0.98 }}
+            className="relative w-full max-w-xl overflow-hidden rounded-2xl border border-brand-border bg-white shadow-elevated"
+            initial={{ opacity: 0, y: 16, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.98 }}
-            transition={{ duration: 0.25 }}
+            transition={{ duration: 0.2 }}
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="flex items-start justify-between border-b border-brand-border px-6 py-5 sm:px-8">
+            <div className="flex items-start justify-between border-b border-brand-border bg-brand-navy px-6 py-5 text-white">
               <div>
-                <p className="text-xs uppercase tracking-[0.26em] text-brand-primary">
-                  {mode === "booking" ? "Booking" : "Consultation"}
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-accent">
+                  Request a Demo
                 </p>
-                <h2 className="mt-2 font-serif text-3xl italic text-brand-text sm:text-4xl">
-                  {title}
+                <h2 className="mt-1 text-xl font-bold">
+                  Connect with DevoTech Solutions
                 </h2>
-                <p className="mt-2 max-w-xl text-sm leading-7 text-brand-text/65">
-                  {intro}
-                </p>
               </div>
               <button
                 type="button"
                 onClick={closeModal}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-brand-border bg-white/70 text-brand-text transition hover:bg-white"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-700 bg-slate-800/80 text-slate-300 transition hover:bg-slate-700 hover:text-white"
                 aria-label="Close modal"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="p-6 sm:p-8">
+            <div className="p-6">
               {submitted ? (
-                <div className="rounded-[1.6rem] border border-brand-border bg-white/75 p-8 text-center">
-                  <p className="text-xs uppercase tracking-[0.24em] text-brand-primary">
-                    Success
-                  </p>
-                  <h3 className="mt-3 font-serif text-4xl italic text-brand-text">
-                    Your message is ready
+                <div className="rounded-xl border border-blue-100 bg-blue-50/60 p-6 text-center">
+                  <CheckCircle2 className="mx-auto h-10 w-10 text-brand-primary" />
+                  <h3 className="mt-3 text-xl font-bold text-brand-navy">
+                    Demo Request Prepared
                   </h3>
-                  <p className="mt-4 text-sm leading-7 text-brand-text/70">
-                    We’ve prepared an email to {supportEmail}. If your browser
-                    supports email handoff, it will open in a new window.
+                  <p className="mt-2 text-sm text-brand-text-secondary">
+                    Your inquiry has been prepared for{" "}
+                    <span className="font-semibold text-brand-navy">
+                      {supportEmail}
+                    </span>
+                    .
                   </p>
-                  <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
+                  <div className="mt-6 flex justify-center gap-3">
                     <Button variant="secondary" onClick={closeModal}>
                       Close
                     </Button>
                     <Button href={`mailto:${supportEmail}`} variant="primary">
-                      Email Us Again
+                      Open Email Client
                     </Button>
                   </div>
                 </div>
               ) : (
-                <form className="space-y-5" onSubmit={handleSubmit}>
+                <form className="space-y-4" onSubmit={handleSubmit}>
                   <input
                     type="text"
                     name="companyWebsite"
@@ -217,166 +163,115 @@ export default function LeadModal() {
                     aria-hidden="true"
                   />
 
-                  <div className="grid gap-5 md:grid-cols-2">
-                    <label className="space-y-2 text-sm text-brand-text/70">
-                      <span>Name</span>
+                  {/* Quick Topic Chips */}
+                  <div>
+                    <span className="block text-xs font-semibold text-brand-navy mb-2">
+                      Quick Select Topic
+                    </span>
+                    <div className="flex flex-wrap gap-2">
+                      {quickChips.map((chip) => {
+                        const active = formData.interest === chip.value;
+                        return (
+                          <button
+                            key={chip.label}
+                            type="button"
+                            onClick={() =>
+                              setFormData((curr) => ({
+                                ...curr,
+                                interest: chip.value,
+                              }))
+                            }
+                            className={`rounded-full px-3 py-1 text-xs font-semibold transition-all ${
+                              active
+                                ? "bg-brand-primary text-white shadow-sm"
+                                : "border border-brand-border bg-slate-50 text-slate-600 hover:border-brand-primary/40 hover:text-brand-navy"
+                            }`}
+                          >
+                            {chip.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <label className="block space-y-1.5 text-xs font-semibold text-brand-navy">
+                      <span>Name *</span>
                       <input
                         name="name"
                         value={formData.name}
                         onChange={handleChange}
                         required
-                        className={fieldClassName(
-                          Boolean(error && !formData.name),
-                        )}
+                        className={inputClass}
                         placeholder="Your name"
                       />
                     </label>
-                    <label className="space-y-2 text-sm text-brand-text/70">
-                      <span>Email</span>
+                    <label className="block space-y-1.5 text-xs font-semibold text-brand-navy">
+                      <span>Email *</span>
                       <input
                         name="email"
                         type="email"
                         value={formData.email}
                         onChange={handleChange}
                         required
-                        className={fieldClassName(
-                          Boolean(error && !formData.email),
-                        )}
+                        className={inputClass}
                         placeholder="you@company.com"
                       />
                     </label>
                   </div>
 
-                  {mode === "booking" ? (
-                    <>
-                      <div className="grid gap-5 md:grid-cols-2">
-                        <label className="space-y-2 text-sm text-brand-text/70">
-                          <span>Preferred Date</span>
-                          <input
-                            type="date"
-                            name="preferredDate"
-                            value={formData.preferredDate}
-                            onChange={handleChange}
-                            required
-                            className={fieldClassName(
-                              Boolean(error && !formData.preferredDate),
-                            )}
-                          />
-                        </label>
-                        <label className="space-y-2 text-sm text-brand-text/70">
-                          <span>Preferred Time</span>
-                          <select
-                            name="preferredTime"
-                            value={formData.preferredTime}
-                            onChange={handleChange}
-                            className={fieldClassName(false)}
-                          >
-                            {timeSlotOptions.map((timeSlot) => (
-                              <option
-                                key={timeSlot}
-                                value={timeSlot}
-                                className="bg-[#faf5ee] text-brand-text"
-                              >
-                                {timeSlot}
-                              </option>
-                            ))}
-                          </select>
-                        </label>
-                      </div>
-                      <label className="space-y-2 text-sm text-brand-text/70">
-                        <span>Project Requirements</span>
-                        <textarea
-                          name="requirements"
-                          value={formData.requirements}
-                          onChange={handleChange}
-                          required
-                          rows="6"
-                          className={fieldClassName(
-                            Boolean(error && !formData.requirements),
-                          )}
-                          placeholder="Share the goals, scope, and priorities for the consultation."
-                        />
-                      </label>
-                    </>
-                  ) : (
-                    <>
-                      <div className="grid gap-5 md:grid-cols-2">
-                        <label className="space-y-2 text-sm text-brand-text/70">
-                          <span>Project Type</span>
-                          <select
-                            name="projectType"
-                            value={formData.projectType}
-                            onChange={handleChange}
-                            className={fieldClassName(false)}
-                          >
-                            {projectTypeOptions.map((projectType) => (
-                              <option
-                                key={projectType}
-                                value={projectType}
-                                className="bg-[#faf5ee] text-brand-text"
-                              >
-                                {projectType}
-                              </option>
-                            ))}
-                          </select>
-                        </label>
-                        <label className="space-y-2 text-sm text-brand-text/70">
-                          <span>Budget</span>
-                          <select
-                            name="budget"
-                            value={formData.budget}
-                            onChange={handleChange}
-                            className={fieldClassName(false)}
-                          >
-                            {budgetOptions.map((budget) => (
-                              <option
-                                key={budget}
-                                value={budget}
-                                className="bg-[#faf5ee] text-brand-text"
-                              >
-                                {budget}
-                              </option>
-                            ))}
-                          </select>
-                        </label>
-                      </div>
-                      <label className="space-y-2 text-sm text-brand-text/70">
-                        <span>Message</span>
-                        <textarea
-                          name="message"
-                          value={formData.message}
-                          onChange={handleChange}
-                          required
-                          rows="6"
-                          className={fieldClassName(
-                            Boolean(error && !formData.message),
-                          )}
-                          placeholder="Tell us about your project goals, timeline, or current challenges."
-                        />
-                      </label>
-                    </>
-                  )}
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <label className="block space-y-1.5 text-xs font-semibold text-brand-navy">
+                      <span>Company *</span>
+                      <input
+                        name="company"
+                        value={formData.company}
+                        onChange={handleChange}
+                        required
+                        className={inputClass}
+                        placeholder="Manufacturing unit / company"
+                      />
+                    </label>
+                    <label className="block space-y-1.5 text-xs font-semibold text-brand-navy">
+                      <span>Product / Solution</span>
+                      <select
+                        name="interest"
+                        value={formData.interest}
+                        onChange={handleChange}
+                        className={inputClass}
+                      >
+                        {inquiryOptions.map((option) => (
+                          <option key={option} value={option}>
+                            {option}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  </div>
 
-                  {error ? (
-                    <p className="text-sm text-red-600">{error}</p>
-                  ) : null}
+                  <label className="block space-y-1.5 text-xs font-semibold text-brand-navy">
+                    <span>Message *</span>
+                    <textarea
+                      name="message"
+                      value={formData.message}
+                      onChange={handleChange}
+                      required
+                      rows="3"
+                      className={inputClass}
+                      placeholder="Share your operational requirements or what you would like to see in a demo."
+                    />
+                  </label>
 
-                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-                    <Button
-                      type="submit"
-                      size="lg"
-                      className="sm:min-w-52"
-                      ariaLabel="Submit consultation request"
-                    >
-                      {loading
-                        ? "Sending..."
-                        : mode === "booking"
-                          ? "Confirm Booking"
-                          : "Submit Request"}
+                  {error ? <p className="text-xs font-medium text-red-600">{error}</p> : null}
+
+                  <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
+                    <Button type="submit" size="md" disabled={loading}>
+                      <Send className="h-4 w-4" />
+                      {loading ? "Preparing..." : "Request a Demo"}
                     </Button>
-                    <p className="text-sm text-brand-text/55">
-                      Email-first contact routed to {supportEmail}
-                    </p>
+                    <span className="text-xs text-slate-500">
+                      Directed to {supportEmail}
+                    </span>
                   </div>
                 </form>
               )}

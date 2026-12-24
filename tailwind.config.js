@@ -5,41 +5,42 @@ export default {
     extend: {
       colors: {
         brand: {
-          primary: "#C2652A",
-          secondary: "#A66A43",
-          background: "#FAF5EE",
-          surface: "#F2ECE4",
-          text: "#3A302A",
-          border: "#D8D0C8",
+          navy: "#0B192C",
+          "navy-light": "#13294B",
+          primary: "#1D4ED8",
+          royal: "#2563EB",
+          accent: "#38BDF8",
+          background: "#F8FAFC",
+          surface: "#FFFFFF",
+          muted: "#F1F5F9",
+          text: "#0F172A",
+          "text-secondary": "#475569",
+          border: "#E2E8F0",
         },
       },
       boxShadow: {
-        glow: "0 0 0 1px rgba(194, 101, 42, 0.18), 0 24px 60px rgba(102, 79, 62, 0.08)",
-        soft: "0 18px 50px rgba(102, 79, 62, 0.08)",
+        soft: "0 4px 20px -2px rgba(11, 25, 44, 0.06), 0 2px 8px -2px rgba(11, 25, 44, 0.04)",
+        card: "0 10px 30px -5px rgba(11, 25, 44, 0.08), 0 4px 12px -4px rgba(11, 25, 44, 0.04)",
+        elevated: "0 24px 60px -12px rgba(11, 25, 44, 0.16), 0 8px 24px -6px rgba(11, 25, 44, 0.08)",
+        glow: "0 8px 24px -4px rgba(29, 78, 216, 0.28)",
       },
-      backgroundImage: {
-        "hero-radial":
-          "radial-gradient(circle at top left, rgba(194,101,42,0.12), transparent 35%), radial-gradient(circle at top right, rgba(166,106,67,0.12), transparent 30%), linear-gradient(180deg, rgba(250,245,238,1), rgba(242,236,228,0.8))",
-        "grid-fade":
-          "linear-gradient(rgba(122,92,74,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(122,92,74,0.08) 1px, transparent 1px)",
+      fontFamily: {
+        sans: ["Inter", "ui-sans-serif", "system-ui", "-apple-system", "sans-serif"],
+        mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "monospace"],
       },
       keyframes: {
-        float: {
+        floatSlow: {
           "0%, 100%": { transform: "translateY(0px)" },
-          "50%": { transform: "translateY(-12px)" },
+          "50%": { transform: "translateY(-8px)" },
         },
-        pulseGlow: {
-          "0%, 100%": { opacity: 0.4, transform: "scale(1)" },
-          "50%": { opacity: 0.8, transform: "scale(1.08)" },
+        pulseSubtle: {
+          "0%, 100%": { opacity: 0.45 },
+          "50%": { opacity: 0.85 },
         },
       },
       animation: {
-        float: "float 6s ease-in-out infinite",
-        pulseGlow: "pulseGlow 4.5s ease-in-out infinite",
-      },
-      fontFamily: {
-        serif: ["EB Garamond", "ui-serif", "Georgia"],
-        sans: ["Manrope", "ui-sans-serif", "system-ui"],
+        floatSlow: "floatSlow 7s ease-in-out infinite",
+        pulseSubtle: "pulseSubtle 4s ease-in-out infinite",
       },
     },
   },
